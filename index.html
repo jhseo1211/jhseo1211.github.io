@@ -1,5 +1,160 @@
-<!doctype html><meta charset="utf-8"><title>Sora Lee — Developer</title>
-<style>body{font-family:-apple-system,sans-serif;max-width:36rem;margin:8vh auto;padding:0 1.5rem;color:#1a1a1a;line-height:1.6}</style>
-<h1>Sora Lee</h1>
-<p>iOS developer. Publisher of <a href="https://apps.apple.com/app/id6783840041">KeycapLab</a>.</p>
-<p><a href="/keycaplab-legal/">Privacy &amp; Support</a> · <a href="/app-ads.txt">app-ads.txt</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora Lee — iOS Developer</title>
+<meta name="description" content="Sora Lee — indie iOS developer building small, tactile apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFBFC; --surface:#FFFFFF; --ink:#131317; --muted:#6C6C74;
+    --line:#E7E7EA; --line-strong:#D8D8DC; --accent:#D93A40;
+    --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    --maxw:640px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0C0D10; --surface:#141519; --ink:#EBEBEF; --muted:#8A8A94;
+           --line:#232429; --line-strong:#2E2F35; --accent:#F2555A; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.65;
+    -webkit-font-smoothing:antialiased; letter-spacing:-0.005em;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:14vh 24px 12vh}
+  a{color:inherit; text-decoration:none}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; font-weight:500;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);
+  }
+
+  header{margin-bottom:11vh}
+  .name{
+    font-size:clamp(40px,9vw,64px); font-weight:600; line-height:1.02;
+    letter-spacing:-0.03em; margin:14px 0 0;
+  }
+  .lede{
+    font-size:clamp(17px,2.4vw,19px); color:var(--muted); max-width:38ch;
+    margin:20px 0 0; line-height:1.6;
+  }
+  .links{display:flex; flex-wrap:wrap; gap:8px 22px; margin:28px 0 0}
+  .links a{
+    font-family:var(--mono); font-size:13.5px; color:var(--muted);
+    display:inline-flex; align-items:center; gap:5px;
+    padding-bottom:2px; border-bottom:1px solid transparent;
+    transition:color .16s ease, border-color .16s ease;
+  }
+  .links a .arw{transition:transform .16s ease}
+  .links a:hover{color:var(--ink); border-color:var(--line-strong)}
+  .links a:hover .arw{transform:translate(2px,-2px)}
+
+  .section-label{display:flex; align-items:center; gap:14px; margin:0 0 26px}
+  .section-label .eyebrow{white-space:nowrap}
+  .section-label .rule{height:1px; background:var(--line); flex:1}
+
+  .apps{display:flex; flex-direction:column; gap:14px; list-style:none; padding:0; margin:0}
+  .app{
+    display:flex; gap:18px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:16px; padding:20px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .app:hover{border-color:var(--line-strong); transform:translateY(-1px)}
+  .glyph{
+    flex:none; width:52px; height:52px; border-radius:13px;
+    display:grid; place-items:center; color:#fff; font-weight:700; font-size:26px;
+    font-family:var(--sans); letter-spacing:-0.02em;
+    box-shadow:0 4px 16px -6px color-mix(in srgb, var(--g, var(--accent)) 65%, transparent);
+    background:
+      radial-gradient(120% 120% at 30% 22%, rgba(255,255,255,.30), rgba(255,255,255,0) 55%),
+      var(--g, var(--accent));
+  }
+  .app-body{min-width:0; flex:1}
+  .app-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .app-name{font-size:18px; font-weight:600; letter-spacing:-0.01em}
+  .flag{
+    font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--accent);
+    border:1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+    border-radius:999px; padding:2px 8px;
+  }
+  .app-tag{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.04em}
+  .app-desc{color:var(--muted); font-size:14.5px; margin:5px 0 0; line-height:1.55}
+  .app-links{display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 0}
+  .app-links a{
+    font-family:var(--mono); font-size:12.5px; color:var(--ink);
+    display:inline-flex; align-items:center; gap:5px;
+    border-bottom:1px solid var(--line-strong); padding-bottom:1px;
+    transition:color .16s ease, border-color .16s ease;
+  }
+  .app-links a.muted{color:var(--muted); border-color:var(--line)}
+  .app-links a .arw{transition:transform .16s ease}
+  .app-links a:hover{color:var(--accent); border-color:var(--accent)}
+  .app-links a:hover .arw{transform:translate(2px,-2px)}
+
+  footer{
+    margin-top:12vh; padding-top:22px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Sora Lee — iOS Developer</p>
+    <h1 class="name">Sora Lee</h1>
+    <p class="lede">Indie developer making small, tactile apps for iPhone and iPad — sound, feel, and a little joy.</p>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://lexibeom.com">lexibeom.com <span class="arw" aria-hidden="true">&#8599;</span></a>
+      <a href="https://lexidotori.com">lexidotori.com <span class="arw" aria-hidden="true">&#8599;</span></a>
+      <a href="mailto:hello@lexibeom.com">Email <span class="arw" aria-hidden="true">&#8599;</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section-label">
+      <span class="eyebrow">Apps</span>
+      <span class="rule"></span>
+    </div>
+
+    <ul class="apps">
+      <!-- App card template — duplicate this <li> for each new app.
+           Change --g (accent color), the glyph letter, name, tag, desc, and links. -->
+      <li class="app">
+        <div class="glyph" style="--g:#D93A40" aria-hidden="true">A</div>
+        <div class="app-body">
+          <div class="app-top">
+            <span class="app-name">KeycapLab</span>
+            <span class="flag">Flagship</span>
+            <span class="app-tag">iOS · Free</span>
+          </div>
+          <p class="app-desc">A pocket mechanical-keyboard fidget toy. Tap real keycaps, feel every click, and relax with tactile ASMR.</p>
+          <div class="app-links">
+            <a href="https://apps.apple.com/app/id6783840041">App Store <span class="arw" aria-hidden="true">&#8599;</span></a>
+            <a class="muted" href="/keycaplab-legal/">Privacy &amp; Support <span class="arw" aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </li>
+      <!-- /App card template -->
+    </ul>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Sora Lee</span>
+    <span>Made with care</span>
+  </footer>
+
+</div>
+</body>
+</html>
